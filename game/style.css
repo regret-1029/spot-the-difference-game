@@ -1,0 +1,34 @@
+/* Twin Lanterns page frame: the game itself is one 1280x800 canvas. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #0b0e24;
+  background-image: radial-gradient(1100px 620px at 50% 38%, #1b2150 0%, #0b0e24 68%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+#game {
+  width: min(1280px, 98vw);
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(232, 184, 96, 0.35);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 760px) {
+  #stage { padding: 0; }
+  #game { width: 100vw; border-radius: 0; }
+}
+#fallback { display: none; color: #f3e5c3; text-align: center; }
+noscript + #fallback { display: block; }
